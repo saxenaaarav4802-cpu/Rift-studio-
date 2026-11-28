@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<title>RIFT STUDIO</title>
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#181818;--panel2:#202020;--line:#303030;--text:#f1f1f1;--muted:#aaa;--red:#ff0033;--blue:#3ea6ff;--green:#2ba640;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.top{height:62px;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0f0f0f;z-index:5}.brand{font-weight:800;letter-spacing:.4px;font-size:18px;white-space:nowrap}.brand span{color:var(--red)}.topright{margin-left:auto;display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}.btn{background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:9px;font-weight:600;border:1px solid var(--line)}.btn.primary{background:var(--red);border-color:var(--red);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.layout{display:flex;max-width:1500px;margin:auto}.side{width:220px;padding:18px 12px;border-right:1px solid var(--line);min-height:calc(100vh - 62px);position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;flex-shrink:0}.nav{width:100%;display:flex;align-items:center;gap:13px;text-align:left;color:var(--text);background:transparent;padding:12px 14px;border-radius:10px;margin:3px 0}.nav:hover,.nav.active{background:#292929}.nav.active{font-weight:700}.nav .ico{width:20px;text-align:center;font-size:17px}.main{padding:26px;min-width:0;flex:1}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.heading h1{font-size:25px;margin:0}.sub{color:var(--muted);margin-top:4px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.metric-label{color:var(--muted);font-size:13px}.metric{font-size:27px;font-weight:750;margin-top:7px;letter-spacing:-.5px}.section{margin-top:22px}.section h2{font-size:18px;margin:0 0 12px}.split{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.muted{color:var(--muted)}.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:99px;padding:5px 9px;background:#282828;color:#ccc}.dot{width:7px;height:7px;background:#888;border-radius:50%}.status.good .dot{background:#2ba640}.status.bad .dot{background:#ff6b6b}.notice{padding:12px 14px;background:#252525;border:1px solid var(--line);border-radius:10px;color:#ddd}.notice.warn{border-color:#715c2a;background:#302817}.notice.ok{border-color:#285a35;background:#17291c}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{color:#ccc;font-size:13px}.field input,.field textarea,.field select{width:100%;background:#101010;border:1px solid #444;color:var(--text);border-radius:9px;padding:11px}.field textarea{min-height:90px;resize:vertical}.small{font-size:12px;color:var(--muted)}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:540px}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:middle}.table th{font-size:12px;color:var(--muted);font-weight:600}.video{display:flex;align-items:center;gap:10px;min-width:240px}.thumb{width:88px;aspect-ratio:16/9;background:#303030;border-radius:6px;object-fit:cover}.video-title{font-weight:600;max-width:290px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px}.tab{background:transparent;color:var(--muted);padding:9px 13px;border-bottom:2px solid transparent;white-space:nowrap}.tab.active{color:white;border-color:var(--red)}.page{display:none}.page.active{display:block}.chart{height:190px;width:100%;display:block}.barlist{display:flex;align-items:end;gap:6px;height:155px;padding:10px 2px 0}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px;min-width:0}.bar{width:100%;max-width:28px;background:#555;border-radius:5px 5px 0 0;min-height:2px}.barcol span{font-size:10px;color:var(--muted)}.heatgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:#222;border:1px solid var(--line);padding:10px 6px;border-radius:9px;text-align:center}.day strong{display:block;margin-bottom:7px}.day input{width:100%;background:#111;border:1px solid #444;color:white;border-radius:6px;padding:7px 2px;text-align:center;font-size:12px}.day small{display:block;color:var(--muted);margin-top:6px;font-size:10px}.empty{padding:28px;text-align:center;color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:11px 16px;border-radius:9px;z-index:20;display:none;max-width:90%;box-shadow:0 8px 28px #0008}.toast.show{display:block}.hide{display:none!important}.modalback{position:fixed;inset:0;background:#000a;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:#202020;border:1px solid #444;border-radius:14px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}.mobilemenu{display:none}.footer{color:#777;font-size:11px;margin-top:28px}.tag{display:inline-block;background:#292929;border:1px solid #444;border-radius:6px;padding:5px 8px;margin:3px;color:#ddd}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.side{width:190px}}
+@media(max-width:650px){.top{height:56px;padding:0 12px}.brand{font-size:16px}.layout{display:block}.side{position:fixed;z-index:8;top:56px;bottom:0;left:0;width:250px;height:auto;background:#151515;transform:translateX(-105%);transition:.2s;box-shadow:10px 0 30px #0008}.side.open{transform:translateX(0)}.mobilemenu{display:inline-flex}.main{padding:18px 13px 30px}.heading h1{font-size:22px}.grid{gap:9px}.card{padding:13px}.metric{font-size:23px}.heatgrid{gap:4px}.day{padding:8px 3px}.day strong{font-size:11px}.day input{font-size:10px}.topright .pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<button class="btn mobilemenu" id="menuBtn" aria-label="Open menu">☰</button>
+<div class="brand"><span>▶</span> RIFT STUDIO</div>
+<div class="topright">
+<span class="pill" id="connectionPill">Not connected</span>
+<button class="btn primary" id="connectBtn">Connect YouTube</button>
+<button class="btn hide" id="disconnectBtn">Disconnect</button>
+</div>
+</header>
+<div class="layout">
+<aside class="side" id="sidebar">
+<button class="nav active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+<button class="nav" data-page="content"><span class="ico">▣</span>Content</button>
+<button class="nav" data-page="analytics"><span class="ico">▥</span>Analytics</button>
+<button class="nav" data-page="comments"><span class="ico">▤</span>Comments</button>
+<button class="nav" data-page="ideas"><span class="ico">✦</span>SEO & Ideas</button>
+<button class="nav" data-page="schedule"><span class="ico">◷</span>Upload planner</button>
+<button class="nav" data-page="settings"><span class="ico">⚙</span>Settings</button>
+</aside>
+<main class="main">
+<section class="page active" id="page-dashboard">
+<div class="heading"><div><h1>Channel dashboard</h1><div class="sub" id="channelLabel">Connect your YouTube channel to get started.</div></div><button class="btn" id="refreshBtn">↻ Refresh</button></div>
+<div class="notice warn" id="connectNotice">Connect your YouTube account to load real channel data. This page does not use demo data.</div>
+<div class="grid section">
+<div class="card"><div class="metric-label">Subscribers</div><div class="metric" id="subsMetric">—</div><div class="small">Current public count</div></div>
+<div class="card"><div class="metric-label">Total views</div><div class="metric" id="viewsMetric">—</div><div class="small">Channel lifetime</div></div>
+<div class="card"><div class="metric-label">Videos</div><div class="metric" id="videosMetric">—</div><div class="small">Public channel total</div></div>
+<div class="card"><div class="metric-label">Likes on recent videos</div><div class="metric" id="likesMetric">—</div><div class="small">Latest loaded videos only</div></div>
+</div>
+<div class="split section">
+<div class="card"><h2>Latest published videos</h2><div id="latestVideos" class="empty">Connect your channel to see your latest videos.</div></div>
+<div class="card"><h2>Quick tips</h2><p class="muted">Use Analytics to review real performance, SEO & Ideas to prepare metadata, and Upload planner to set reminders.</p><div class="notice">RIFT STUDIO only displays information returned by YouTube's official APIs.</div></div>
+</div>
+<div class="footer">RIFT STUDIO · Single-file creator dashboard · Data comes from your connected YouTube account.</div>
+</section>
+<section class="page" id="page-content">
+<div class="heading"><div><h1>Channel content</h1><div class="sub">Your recent videos and Shorts.</div></div><button class="btn" id="contentRefresh">↻ Refresh</button></div>
+<div class="card tablewrap"><table class="table"><thead><tr><th>Video</th><th>Published</th><th>Views</th><th>Likes</th><th>Comments</th></tr></thead><tbody id="contentRows"><tr><td colspan="5" class="empty">Connect your channel to load content.</td></tr></tbody></table></div>
+</section>
+<section class="page" id="page-analytics">
+<div class="heading"><div><h1>Channel analytics</h1><div class="sub">Daily views from YouTube Analytics.</div></div><button class="btn" id="analyticsRefresh">↻ Refresh</button></div>
+<div class="card"><div class="row"><strong>Views over the last 28 days</strong><span class="small" id="analyticsRange"></span></div><div id="viewsChart" class="empty">Connect your channel to load analytics.</div></div>
+<div class="notice warn section">YouTube's official API does not expose the Studio "When your viewers are on YouTube" heatmap. RIFT STUDIO will not fabricate viewer activity or claim a best time from unavailable data.</div>
+</section>
+<section class="page" id="page-comments">
+<div class="heading"><div><h1>Comments</h1><div class="sub">Recent comments on your videos.</div></div><button class="btn" id="commentsRefresh">↻ Refresh</button></div>
+<div class="card"><div id="commentsList" class="empty">Connect your channel to load comments.</div></div>
+</section>
+<section class="page" id="page-ideas">
+<div class="heading"><div><h1>SEO & Ideas</h1><div class="sub">Create search-friendly video metadata and ideas.</div></div></div>
+<div class="card">
+<div class="field"><label for="topic">Video topic / idea</label><textarea id="topic" placeholder="Example: How to get a rare fruit in Blox Fruits"></textarea></div>
+<div class="field"><label for="game">Game / niche</label><input id="game" value="Blox Fruits / Roblox" placeholder="Your game or niche"></div>
+<div class="field"><label for="format">Video format</label><select id="format"><option>YouTube Short</option><option>Long video</option><option>Live stream</option></select></div>
+<div class="row"><button class="btn primary" id="generateBtn">Generate SEO suggestions</button><button class="btn" id="ideaBtn">Suggest video ideas</button></div>
+<div id="seoOutput" class="section"></div>
+</div>
+<div class="notice section">SEO suggestions are generated locally from your topic. This is not live keyword-volume research and does not claim guaranteed rankings.</div>
+</section>
+<section class="page" id="page-schedule">
+<div class="heading"><div><h1>Upload planner</h1><div class="sub">Set a reminder for your planned upload time, in India Standard Time.</div></div></div>
+<div class="notice warn">The official YouTube API does not provide the exact audience-online heatmap. Choose your own planned times below; these are reminders, not AI-predicted best times.</div>
+<div class="card section">
+<div class="row" style="justify-content:space-between"><h2>Weekly upload reminders</h2><button class="btn" id="notifyBtn">Enable notifications</button></div>
+<div class="heatgrid" id="scheduleGrid"></div>
+<div class="field"><label><input type="checkbox" id="remindersOn" checked style="width:auto"> Enable reminders on this device</label></div>
+<div class="small" id="notifyStatus">Browser notifications require permission. Some browsers only deliver reminders while this page is open.</div>
+</div>
+</section>
+<section class="page" id="page-settings">
+<div class="heading"><div><h1>Settings</h1><div class="sub">Connection and privacy settings.</div></div></div>
+<div class="card">
+<h2>YouTube API connection</h2>
+<p class="muted">Enter your Google OAuth Web Client ID. Never enter a client secret or API secret in this page.</p>
+<div class="field"><label for="clientId">Google OAuth Client ID</label><input id="clientId" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off"></div>
+<button class="btn primary" id="saveClient">Save Client ID</button>
+<p class="small">In Google Cloud Console, enable YouTube Data API v3 and YouTube Analytics API. Add this website's exact origin to the OAuth client's Authorized JavaScript origins. Choose Web application as the OAuth client type.</p>
+</div>
+<div class="card section">
+<h2>About real-data limitations</h2>
+<ul class="muted">
+<li>Subscriber count is aggregate; YouTube does not reveal every new subscriber's identity.</li>
+<li>The API does not provide an instant event for every individual like. This dashboard can show like totals on loaded videos.</li>
+<li>The official API does not expose the YouTube Studio audience-online heatmap.</li>
+<li>Comment access depends on permissions and API availability.</li>
+<li>AI services need a secure server-side integration; never paste private AI keys into this HTML file.</li>
+</ul>
+</div>
+</section>
+</main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modalback" id="modalBack"><div class="modal"><h2>Connect YouTube</h2><p class="muted">RIFT STUDIO will request read-only access to your YouTube channel and analytics.</p><p id="connectError" class="small"></p><div class="row"><button class="btn primary" id="modalConnect">Continue with Google</button><button class="btn" id="modalClose">Cancel</button></div></div></div>
+<script>
+(()=> {
+"use strict";
+const $=id=>document.getElementById(id);
+const state={token:null,channel:null,videos:[],comments:[],clientId:localStorage.getItem("rift_client_id")||"",refreshing:false};
+$("clientId").value=state.clientId;
+const fmt=n=>Number(n||0).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2800)}
+function setConnected(on){$("connectionPill").textContent=on?"Connected":"Not connected";$("connectionPill").className="pill";$("connectBtn").classList.toggle("hide",on);$("disconnectBtn").classList.toggle("hide",!on);$("connectNotice").classList.toggle("hide",on);if(on)$("connectNotice").classList.remove("warn")}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("sidebar").classList.remove("open")}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+$("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+$("saveClient").addEventListener("click",()=>{const v=$("clientId").value.trim();if(!v.endsWith(".apps.googleusercontent.com"))return toast("Enter a valid Google OAuth Client ID.");state.clientId=v;localStorage.setItem("rift_client_id",v);toast("Client ID saved on this device.")});
+function loadGoogleScript(){return new Promise((resolve,reject)=>{if(window.google?.accounts?.oauth2)return resolve();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=resolve;s.onerror=()=>reject(Error("Could not load Google sign-in."));document.head.appendChild(s)})}
+$("connectBtn").addEventListener("click",()=>{$("modalBack").classList.add("show");$("connectError").textContent=state.clientId?"":"Add your OAuth Client ID in Settings first."});
+$("modalClose").addEventListener("click",()=>$("modalBack").classList.remove("show"));
+$("modalConnect").addEventListener("click",async()=>{
+ if(!state.clientId){$("connectError").textContent="Open Settings and save your Google OAuth Client ID first.";return}
+ try{await loadGoogleScript();const client=google.accounts.oauth2.initTokenClient({client_id:state.clientId,scope:"https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly",callback:async response=>{if(response.error){$("connectError").textContent=response.error_description||response.error;return}state.token=response.access_token;$("modalBack").classList.remove("show");setConnected(true);await loadAll()}});client.requestAccessToken({prompt:"consent"})}catch(e){$("connectError").textContent=e.message}
+});
+async function api(url){if(!state.token)throw Error("Connect your YouTube account first.");const r=await fetch(url,{headers:{Authorization:"Bearer "+state.token}});const j=await r.json();if(!r.ok)throw Error(j.error?.message||"YouTube API request failed ("+r.status+").");return j}
+function errBox(id,e){$(id).innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
+async function loadChannel(){const d=await api("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&mine=true");if(!d.items?.length)throw Error("No YouTube channel was returned for this Google account.");state.channel=d.items[0];const s=state.channel.statistics;$("channelLabel").textContent=state.channel.snippet.title;$("subsMetric").textContent=s.hiddenSubscriberCount?"Hidden":fmt(s.subscriberCount);$("viewsMetric").textContent=fmt(s.viewCount);$("videosMetric").textContent=fmt(s.videoCount)}
+async function loadVideos(){const uploads=state.channel.contentDetails.relatedPlaylists.uploads;const pl=await api("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&playlistId="+encodeURIComponent(uploads)+"&maxResults=20");const ids=(pl.items||[]).map(x=>x.contentDetails.videoId).filter(Boolean);if(!ids.length){state.videos=[];renderVideos();return}const d=await api("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id="+ids.join(","));state.videos=d.items||[];renderVideos()}
+function renderVideos(){const vids=state.videos;const likes=vids.reduce((n,v)=>n+Number(v.statistics?.likeCount||0),0);$("likesMetric").textContent=fmt(likes);$("latestVideos").innerHTML=vids.slice(0,5).map(v=>`<div class="row" style="margin:10px 0"><img class="thumb" src="${esc(v.snippet.thumbnails?.medium?.url||"")}" alt=""><div style="min-width:0"><div class="video-title">${esc(v.snippet.title)}</div><div class="small">${fmt(v.statistics?.viewCount)} views · ${new Date(v.snippet.publishedAt).toLocaleDateString("en-IN")}</div></div></div>`).join("")||'<div class="empty">No videos found.</div>';$("contentRows").innerHTML=vids.map(v=>`<tr><td><div class="video"><img class="thumb" src="${esc(v.snippet.thumbnails?.medium?.url||"")}" alt=""><div class="video-title">${esc(v.snippet.title)}</div></div></td><td>${new Date(v.snippet.publishedAt).toLocaleDateString("en-IN")}</td><td>${fmt(v.statistics?.viewCount)}</td><td>${fmt(v.statistics?.likeCount)}</td><td>${fmt(v.statistics?.commentCount)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No videos found.</td></tr>'}
+async function loadAnalytics(){const end=n
